@@ -134,7 +134,7 @@ async function main() {
     }
   }
   
-  // Generate index page with correct relative paths (from index.html to dist/graphs/)
+  // Generate index page at dist/index.html for GitHub Pages deployment
   let html = `<!doctype html>
 <html lang="en">
 <head>
@@ -158,19 +158,19 @@ async function main() {
   QUESTIONS.forEach(q => {
     const result = results.find(r => r.question === q);
     const imgFilename = result.success ? `graph-${q}.png` : 'unavailable.png';
-    // Relative path from index.html (project root) to dist/graphs/: go up one level then into dist/graphs/
+    // Relative path from dist/index.html to dist/graphs/: just graphs/ (same directory level)
     html += `
     <div class="card">
       <h3>Question ${q}</h3>
-      <img src="../dist/graphs/${imgFilename}" alt="Graph preview for question ${q}" />
+      <img src="graphs/${imgFilename}" alt="Graph preview for question ${q}" />
       <div class="url">${imgFilename}</div>
     </div>`;
   });
   
   html += `</div></body></html>`;
   
-  fs.writeFileSync(path.join(__dirname, 'index.html'), html);
-  console.log('Index page written');
+  fs.writeFileSync(path.join(__dirname, 'dist', 'index.html'), html);
+  console.log('Index page written to dist/');
   
   const successful = results.filter(r => r.success).length;
   const failed = results.filter(r => !r.success).length;
@@ -183,7 +183,7 @@ async function main() {
   }
   
   console.log('\nDone. PNG files are in dist/graphs/');
-  console.log('Index page is at index.html');
+  console.log('Index page is at dist/index.html');
 }
 
 main();
