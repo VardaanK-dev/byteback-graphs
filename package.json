@@ -1,0 +1,23 @@
+{
+  "name": "byteback-graphs",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/VardaanK-dev/byteback-graphs.git"
+  },
+  "keywords": [],
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/VardaanK-dev/byteback-graphs/issues"
+  },
+  "homepage": "https://github.com/VardaanK-dev/byteback-graphs#readme",
+  "dependencies": {
+    "playwright": "^1.66.1",
+    "sharp": "^0.35.6"
+  }
+}
